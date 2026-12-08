@@ -1,0 +1,26 @@
+syntax = "proto3";
+
+package catalog;
+
+service CatalogService {
+
+    // Get one product
+    rpc GetProduct (ProductRequest) returns (Product);
+
+    // Get all products using server streaming
+    rpc ListProducts (Empty) returns (stream Product);
+}
+
+message Empty {}
+
+message ProductRequest {
+    int32 product_id = 1;
+}
+
+message Product {
+    int32 id = 1;
+    string name = 2;
+    string description = 3;
+    double price = 4;
+    int32 stock = 5;
+}
